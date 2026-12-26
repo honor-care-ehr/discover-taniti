@@ -1,0 +1,517 @@
+
+/* ========================================
+   DISCOVER TANITI
+   WGU D479 - User Experience Design
+   ======================================== */
+
+:root {
+    --primary: #075e63;
+    --primary-dark: #034247;
+    --accent: #f4c76b;
+    --background: #f5f8f7;
+    --white: #ffffff;
+    --text: #243238;
+    --muted: #52636a;
+    --border: #d5e0df;
+}
+
+/* Global settings */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--background);
+}
+
+h1, h2, h3 {
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 32px;
+    color: var(--primary-dark);
+}
+
+h3 {
+    font-size: 23px;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+a {
+    color: var(--primary);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #b85c00;
+    outline-offset: 4px;
+}
+
+/* Accessibility */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    padding: 12px 20px;
+    background: var(--white);
+    color: var(--primary-dark);
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* Header and navigation */
+
+header {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 0;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Homepage hero */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 60px 24px;
+    background:
+        linear-gradient(
+            rgba(0, 40, 45, 0.65),
+            rgba(0, 40, 45, 0.65)
+        ),
+        url("images/hero.jpg") center/cover no-repeat;
+    background-color: var(--primary);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero p {
+    font-size: 21px;
+    margin-bottom: 28px;
+}
+
+/* Buttons */
+
+.button,
+button[type="submit"] {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 13px 24px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.button:hover,
+button[type="submit"]:hover {
+    background: var(--primary-dark);
+}
+
+.hero .button {
+    background: var(--accent);
+    color: var(--primary-dark);
+}
+
+.hero .button:hover {
+    background: #ffdc92;
+}
+
+/* Page sections */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 55px 30px;
+}
+
+.page-banner {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 55px 24px;
+}
+
+.page-banner p {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Information cards */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: var(--border);
+}
+
+.card-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-content .button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* Pricing and booking information */
+
+.price {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 15px 0;
+}
+
+.booking-details {
+    background: #edf5f3;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.booking-details ul {
+    padding-left: 24px;
+    margin-bottom: 12px;
+}
+
+.notice {
+    background: #fff5dc;
+    border-left: 5px solid #a66b00;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+/* Travel information */
+
+.travel-info {
+    background: #e2efed;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 45px;
+}
+
+.info-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.info-panel ul {
+    padding-left: 25px;
+}
+
+/* Frequently asked questions */
+
+details {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 15px;
+    padding: 18px;
+}
+
+summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--primary-dark);
+}
+
+details p {
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* Forms */
+
+form {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #829794;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 17px;
+    background: var(--white);
+    color: var(--text);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-message {
+    margin-top: 20px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* Footer */
+
+footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer p {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+footer a {
+    color: var(--accent);
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    h3 {
+        font-size: 21px;
+    }
+
+    .header-container {
+        padding: 18px 20px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        padding: 14px 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .section {
+        padding: 35px 20px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card img {
+        height: 210px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .button {
+        text-align: center;
+    }
+
+    .travel-info {
+        margin: 0 15px 30px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
